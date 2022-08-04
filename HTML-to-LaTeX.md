@@ -3,7 +3,13 @@ For publications, we transform HTML to LaTeX. Here we document the transformatio
 
 ## paragraphs
 
-`<p>` --> new line
+```
+<p>foo</p>
+```
+
+```
+
+```
 
 ## unordered lists
 
