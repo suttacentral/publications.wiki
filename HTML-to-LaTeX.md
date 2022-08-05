@@ -11,6 +11,67 @@ For publications, we transform HTML to LaTeX. Here we document the transformatio
 
 ```
 
+## transform elements with classes into commands
+
+In certain cases, paragraphs or other elements are assigned classes for styling. LaTeX doesn’t have such a concept. Instead, we use a custom command, which will be defined in the preamble (head).
+
+Here is a list of all such elements:
+
+```
+<p class='namo'>
+<p class='endsection'>
+<p class='endsutta'>
+<p class='endbook'>
+<p class='endkanda'>
+<p class='end'>
+<p class='uddana-intro'>
+<p class='endvagga'>
+<p class='rule'>
+<p class='add'>
+<span class='evam'>
+```
+Use class names to create commands, but since they may clash with LaTeX commands, use the `sc` prefix. We have to strip any hyphens, as LaTeX doesn’t like them in commands.
+
+
+```
+\newcommand*{\scnamo}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand*{\scendsection}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand*{\scendsutta}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand*{\scendbook}[1]{\begin{center}\uppercase{#1}\end{center}}
+\newcommand*{\scendkanda}[1]{\begin{center}\textbf{#1}\end{center}}
+\newcommand*{\scend}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand*{\scuddanaintro}[1]{\textit{#1}}
+\newcommand*{\scendvagga}[1]{\begin{center}\textbf{#1}\end{center}}
+\newcommand*{\scrule}[1]{\textbf{#1}}
+\newcommand*{\scadd}[1]{\textit{#1}}
+\newcommand*{\scevam}{\caps}
+```
+
+```
+\scnamo{This is scnamo}
+
+\scendsection{This is scendsection}
+
+\scendsutta{This is scendsutta}
+
+\scendbook{This is scendbook}
+
+\scendkanda{This is scendkanda}
+
+\scend{This is scend}
+
+\scuddanaintro{This is scuddanaintro}
+
+\scendvagga{This is scendvagga}
+
+\scrule{This is scrule}
+
+\scadd{This is scadd}
+```
+
+## data-counter
+
+
 ## unordered lists
 
 ```
@@ -108,6 +169,17 @@ That <em>is</em> what I said.
 
 ```
 That \emph{is} what I said.
+```
+## cite
+
+The HTML `<cite>` tag has no direct parallel in LaTeX. Use `\textit`
+
+```
+That book is called <cite>Great Things to Know</cite>.
+```
+
+```
+That book is called \textit{Great Things to Know}.
 ```
 
 ## inline foreign words (i.e. not titles)
