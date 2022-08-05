@@ -29,22 +29,25 @@ Here is a list of all such elements:
 <p class='rule'>
 <p class='add'>
 <span class='evam'>
+<span class='speaker'>
+
 ```
 Use class names to create commands, but since they may clash with LaTeX commands, use the `sc` prefix. We have to strip any hyphens, as LaTeX doesn’t like them in commands.
 
 
 ```
 \newcommand*{\scnamo}[1]{\begin{center}\textit{#1}\end{center}}
-\newcommand*{\scendsection}[1]{\begin{center}\textit{#1}\end{center}}
-\newcommand*{\scendsutta}[1]{\begin{center}\textit{#1}\end{center}}
-\newcommand*{\scendbook}[1]{\begin{center}\uppercase{#1}\end{center}}
-\newcommand*{\scendkanda}[1]{\begin{center}\textbf{#1}\end{center}}
-\newcommand*{\scend}[1]{\begin{center}\textit{#1}\end{center}}
-\newcommand*{\scuddanaintro}[1]{\textit{#1}}
-\newcommand*{\scendvagga}[1]{\begin{center}\textbf{#1}\end{center}}
-\newcommand*{\scrule}[1]{\textbf{#1}}
-\newcommand*{\scadd}[1]{\textit{#1}}
-\newcommand*{\scevam}{\caps}
+\newcommand{\scendsection}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand{\scendsutta}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand{\scendbook}[1]{\begin{center}\uppercase{#1}\end{center}}
+\newcommand{\scendkanda}[1]{\begin{center}\textbf{#1}\end{center}}
+\newcommand{\scend}[1]{\begin{center}\textit{#1}\end{center}}
+\newcommand{\scuddanaintro}[1]{\textit{#1}}
+\newcommand{\scendvagga}[1]{\begin{center}\textbf{#1}\end{center}}
+\newcommand{\scrule}[1]{\textbf{#1}}
+\newcommand{\scadd}[1]{\textit{#1}}
+\newcommand*{\scevam}[1]{\caps{#1}}
+\newcommand*{\scspeaker}[1]{\hspace{2em}\textit{#1}}
 ```
 
 ```
@@ -67,6 +70,10 @@ Use class names to create commands, but since they may clash with LaTeX commands
 \scrule{This is scrule}
 
 \scadd{This is scadd}
+
+\scevam{So have I heard.}
+
+\scspeaker{said the Buddha}
 ```
 
 ## data-counter
