@@ -350,3 +350,170 @@ Add `h2` to ToC, but only if they are sutta titles.
 \markboth{foo}{foo}
 ```
 
+## titlepage
+
+This is the first page in the PDF. 
+
+- define a special command for each element
+- use the names from the HTML file, in camelCase, and prefixed with `titlepage`.
+- add vertical space between each element. The starred `vspace*` forces the space. We can customize the exact quantity later.
+
+**In preamble:**
+
+```
+\newcommand*{\titlepageTranslationTitle}[1]{{\begin{center}\begin{large}{#1}\end{large}\end{center}}}
+
+\newcommand*{\titlepageCreatorName}[1]{{\begin{center}\begin{normalsize}{#1}\end{normalsize}\end{center}}}
+```
+
+**In document:**
+
+```
+\begin{document}
+
+\frontmatter
+
+\setlength{\parindent}{0cm}
+
+\pagestyle{empty}
+
+\vspace*{1em}
+
+\titlepageTranslationTitle{Anthology of Discourses}
+
+\vspace*{1em}
+
+\titlepageCreatorName{Bhikkhu Sujato}
+
+\newpage
+```
+
+## imprint
+
+```
+\setstretch{1.05}
+
+\begin{footnotesize}
+
+\textit{Anthology of Discourses} is a translation of the Suttanipāta by Bhikkhu Sujato.
+
+\medskip
+
+Creative Commons Zero (CC0)
+
+To the extent possible under law, Bhikkhu Sujato has waived all copyright and related or neighboring rights to \textit{Anthology of Discourses}.
+
+\medskip
+
+This work is published from Australia.
+
+\begin{center}
+\textit{This translation is an expression of an ancient spiritual text that has been passed down by the Buddhist tradition for the benefit of all sentient beings. It is dedicated to the public domain via Creative Commons Zero (CC0). You are encouraged to copy, reproduce, adapt, alter, or otherwise make use of this translation. The translator respectfully requests that any use be in accordance with the values and principles of the Buddhist community.}
+\end{center}
+
+\medskip
+
+\begin{description}
+\item[Web publication date] 2021
+\item[This edition] 2022-07-20 09:59:17
+\item[Publication type] html
+\item[Edition] ed6
+\item[Number of volumes] 1
+\item[Publication ISBN] 978-1-76132-013-2
+\item[Publication URL] 
+\item[Source URL] https://github.com/suttacentral/bilara-data/tree/master/translation/en/sujato/sutta/kn/snp
+\item[Publication number] scpub17
+\end{description}
+
+\medskip
+
+Published by SuttaCentral
+
+\medskip
+
+\textit{SuttaCentral,\\
+c/o Alwis \& Alwis Pty Ltd\\
+Kaurna Country,\\
+Suite 12,\\
+198 Greenhill Road,\\
+Eastwood,\\
+SA 5063,\\
+Australia}
+
+\end{footnotesize}
+
+\newpage
+```
+
+## halftitlepage
+
+Use the same approach as with the titlepage. 
+
+- Note that `halftitlepageFleuron` requires OpenType features of Arno. Comment it out until we are ready to use Arno.
+
+**In preamble:**
+
+```
+\newcommand*{\halftitlepageTranslationTitle}[1]{\setstretch{2.5}{\begin{center}\begin{Huge}\uppercase{\so{#1}}\end{Huge}\end{center}}}
+
+\newcommand*{\halftitlepageTranslationSubtitle}[1]{\setstretch{1.2}{\begin{center}\begin{large}{#1}\end{large}\end{center}}}
+
+%\newcommand*{\halftitlepageFleuron}[1]{{\begin{center}\begin{large}\ArnoProornmZero{{#1}}\end{large}\end{center}}}
+
+\newcommand*{\halftitlepageByline}[1]{{\begin{center}\begin{normalsize}\textit{{#1}}\end{normalsize}\end{center}}}
+
+\newcommand*{\halftitlepageCreatorName}[1]{{\begin{center}\begin{LARGE}{\caps{#1}}\end{LARGE}\end{center}}}
+
+\newcommand*{\halftitlepageVolumeNumber}[1]{{\begin{center}\begin{normalsize}{#1}\end{normalsize}\end{center}}}
+
+\newcommand*{\halftitlepageVolumeAcronym}[1]{{\begin{center}\begin{normalsize}{#1}\end{normalsize}\end{center}}}
+
+\newcommand*{\halftitlepageVolumeTranslationTitle}[1]{{\begin{center}\begin{normalsize}{#1}\end{normalsize}\end{center}}}
+
+\newcommand*{\halftitlepageVolumeRootTitle}[1]{{\begin{center}\begin{normalsize}{#1}\end{normalsize}\end{center}}}
+
+\newcommand*{\halftitlepagePublisher}[1]{{\begin{center}\begin{LARGE}{\ArnoProNoLigatures\caps{#1}}\end{LARGE}\end{center}}}
+```
+
+**In document:**
+
+```
+
+\vspace*{-2em}
+
+\halftitlepageTranslationTitle{Anthology of Discourses}
+
+\vspace*{-1em}
+
+\halftitlepageTranslationSubtitle{A refreshing translation of the Suttanipāta}
+
+\vspace*{1em}
+
+%\halftitlepageFleuron{•}
+
+\vspace*{1em}
+
+\halftitlepageByline{translated by}
+
+\vspace*{-1.5em}
+
+\halftitlepageCreatorName{Bhikkhu Sujato}
+
+\vspace*{1em}
+
+\halftitlepageVolumeNumber{}
+
+\halftitlepageVolumeAcronym{Snp}
+
+\halftitlepageVolumeTranslationTitle{}
+
+\halftitlepageVolumeRootTitle{}
+
+\vspace*{\fill}
+
+\halftitlepagePublisher{SuttaCentral}
+
+\newpage
+```
+
+
