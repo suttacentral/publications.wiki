@@ -2,13 +2,13 @@ In this page we document the process of adding a new edition to the publications
 
 ## basics
 
-- ensure text is complete and ready
+- ensure text is complete, ready, and published via Bilara
 - ensure comments, if any, are published
 - ensure metadata is correct and complete
 
 ## adding edition
 
-- add `true` to metadata for published
+- add `"is_published": true"` to `bilara-data/_publication-v2.json`.
 - make sure any matter is added to relevant folder and included in metadata
 
 ## matter
