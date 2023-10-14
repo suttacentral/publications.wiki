@@ -10,6 +10,7 @@ In this page we document the process of adding a new edition to the publications
 
 - add `"is_published": true` to `bilara-data/_publication-v2.json`.
 - make sure any matter is added to relevant folder and included in metadata
+- define colors in `publications/sutta_publisher/src/sutta_publisher/templates/tex/cover` both in `/background` and `/individual`.
 
 ## matter
 
